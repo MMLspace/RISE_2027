@@ -1,0 +1,16 @@
+{
+  "name": "RISE 2027 · Reinventing Product & Services",
+  "short_name": "RISE 2027",
+  "description": "Maskew Miller Learning Product & Services Annual Seminar: interactive session, team game and Dear future me letter.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#17364C",
+  "theme_color": "#17364C",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

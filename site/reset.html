@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RISE 2027 · Presenter reset</title><meta name="robots" content="noindex">
+<style>body{font-family:system-ui,sans-serif;background:#17364C;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px}
+.box{background:#21496a;border-radius:16px;padding:28px;max-width:460px}button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;background:#f4c45c;color:#17364C;cursor:pointer}
+button:disabled{opacity:.5}p{line-height:1.5}#m{font-weight:700;color:#8fe3c4}</style></head>
+<body><div class="box"><h1>Presenter reset</h1>
+<p>Clears every participant's answers, cards, group answers and the timer, so you start the real session with a clean dashboard. <b>Sealed "Dear future me" letters are never deleted.</b></p>
+<p>This only works on a device where you have opened the presenter link once.</p>
+<p><button id="go" disabled>Clear all session answers</button></p><p id="m"></p>
+<p><a href="/" style="color:#cfe7ff">Back to the session</a></p></div>
+<script src="/backend.js"></script>
+<script>
+const b=document.getElementById('go'),m=document.getElementById('m');
+RPS.whoami().then(w=>{if(w.presenter){b.disabled=false}else{m.textContent='This device is not set up as the presenter. Open the presenter link first.'}}).catch(()=>{m.textContent='Cannot reach the server.'});
+b.onclick=async()=>{if(!confirm('Clear all answers for everyone? This cannot be undone.'))return;b.disabled=true;
+ try{const r=await RPS.reset();m.textContent='Done: '+r.cleared+' records cleared. Participants should refresh the page.';try{localStorage.removeItem('rps-me')}catch(e){}}catch(e){m.textContent='Reset failed.';b.disabled=false}};
+</script></body></html>

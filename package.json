@@ -1,0 +1,10 @@
+{
+  "name": "rise-2027-session",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reinventing Product & Services: interactive session for the MML Product & Services Annual Seminar",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}
